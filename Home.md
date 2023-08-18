@@ -65,6 +65,6 @@ The LIST word is useful for logging output. You can then edit the log to make a 
 
 Examples
 ===
-There are some [Videos]
+There are some [Videos](Videos)
 
 
