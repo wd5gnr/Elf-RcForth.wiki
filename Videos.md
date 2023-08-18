@@ -4,12 +4,12 @@ Saving and Loading
 
 Minicom Setup
 ===
-[![Image Video](HTTP://img.youtube.com/vi/vmDcZAw7Ywc/0.jpg)](https://www.youtube.com/watch?v=vmDcZAw7Ywc "Minicom Setup")
+[![Image Video](http://img.youtube.com/vi/vmDcZAw7Ywc/0.jpg)](https://www.youtube.com/watch?v=vmDcZAw7Ywc "Minicom Setup")
 
 
 Older Version of RC/Forth
 ====
-[![Image Video](HTTP://img.youtube.com/vi/4dpurVkODOM/0.jpg)](https://www.youtube.com/watch?v=4dpurVkODOM "Forth")
+[![Image Video](http://img.youtube.com/vi/4dpurVkODOM/0.jpg)](https://www.youtube.com/watch?v=4dpurVkODOM "Forth")
 
 
 
