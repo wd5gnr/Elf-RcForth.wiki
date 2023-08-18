@@ -1,6 +1,6 @@
 Welcome to the Elf-RcForth wiki!
 
-I wanted to collect a few [usage notes](Usage Notes).
+I wanted to collect a few [usage notes](UsageNotes).
 
 Examples
 ===
