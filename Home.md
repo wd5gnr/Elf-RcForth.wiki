@@ -63,5 +63,8 @@ Saving is much easier. You can log output from the terminal or use Xmodem with n
 
 The LIST word is useful for logging output. You can then edit the log to make a file you can send back into the system with elf2k-xfer.
 
+Examples
+===
+There are some [Videos]
 
 
