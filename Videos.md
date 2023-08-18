@@ -14,5 +14,5 @@ Older Version of RC/Forth
 
 
 
-
+The terminal program in the videos is Minicom running with Cool-Retro-Terminal.
 
