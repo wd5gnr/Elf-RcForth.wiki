@@ -60,3 +60,19 @@ Saving is much easier. You can log output from the terminal or use Xmodem with n
 The LIST word is useful for logging output. You can then edit the log to make a file you can send back into the system with elf2k-xfer.
 
 Check out the [videos](Videos).
+
+Using HERE and ->HERE
+===
+You can carefully manipulate the here address:
+: MARK HERE SWAP ! ; \ ( addr -- )  - Mark our place in the word list
+: UNMARK @ ->HERE 0 HERE ! ;  \ ( addr -- ) - Remove everything back to the marker.
+
+Example:
+
+VARIABLE MARKER
+MARKER MARK   \ remember this spot
+: TEST 123 ;
+: TEST1 456 ;
+\ Now you can use these words, see them, etc.
+MARKER UNMARK
+\ Now those two words are gone
