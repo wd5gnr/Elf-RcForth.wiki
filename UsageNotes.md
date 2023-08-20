@@ -4,7 +4,8 @@ You can use the elf2K-xfer code to upload ASCII text to the prompt with the Linu
 
 The settings for the File upload is: elf2k-xfer -c k -n 1 -e r
 
-You can also load binary saved files using XModem. Again, you have to go slow or pace the upload. 
+You can also load binary saved files using XModem. Again, you have to go slow or pace the upload. The file will wipe out whatever you have, though,
+so if you just want to pick and choose things to load, you might want to stick with text.
 
 Here's the script I use with Minicom:
 ```
@@ -59,7 +60,16 @@ Saving is much easier. You can log output from the terminal or use Xmodem with n
 
 The LIST word is useful for logging output. You can then edit the log to make a file you can send back into the system with elf2k-xfer.
 
-Check out the [videos](Videos).
+
+About BLOAD
+====
+Bload loads the extended words from ROM. It also resets just about everything including BASE and wipes out any words you already have (other than core
+words, of course). When you start, BLOAD runs automagically. If you want to save the space, you can issue a NEW command to reset. If you want the 
+extended words again, you can BLOAD them explicitly.
+
+If you only want some of the extended words, LIST them and save them, deleting the words you don't want. You could also FORGET them and then LIST.
+
+Then do a NEW and load the text file. You can then save it using SAVE if you want to restore it to that state again.
 
 Using HERE and ->HERE
 ===
@@ -68,7 +78,7 @@ You can carefully manipulate the here address:
 : UNMARK @ ->HERE 0 HERE ! ;  \ ( addr -- ) - Remove everything back to the marker.
 
 Example:
-
+```
 VARIABLE MARKER
 MARKER MARK   \ remember this spot
 : TEST 123 ;
@@ -76,3 +86,34 @@ MARKER MARK   \ remember this spot
 \ Now you can use these words, see them, etc.
 MARKER UNMARK
 \ Now those two words are gone
+```
+Side Effect of Compiling
+===
+Every line you enter is put in a buffer and then compiled into the workspace before it is executed. 
+
+This is why you can't have anything after a variable. The extra space would overwrite the rest of the line. Even if you accounted for that in compile,
+an ALLOT would kill you. It also makes it a little hard to keep going after a colon definition, since you have to write to the end of it, too. At least that's a known amount, though.
+
+This also means things like HEX and DECIMAL don't work until THE NEXT LINE. So you can't write:
+
+```
+DECIMAL 10 HEX 10 - DECIMAL . 
+```
+Keep in mind that the base only changes how you enter and see the numbers. Once they are stored they are what they are. So:
+
+```
+HEX
+VARIABLE FOO
+10 FOO !
+DECIMAL
+FOO @ .
+```
+You get 16, not 10. Same for colon definitions. The numbers are whatever they are and they will look HEX or DECIMAL depending on what mode you are in.
+
+Other words that terminate things are NEW and BLOAD.
+
+
+***
+
+
+Check out the [videos](Videos).
