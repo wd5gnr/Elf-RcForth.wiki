@@ -79,6 +79,17 @@ Saving is much easier. You can log output from the terminal or use Xmodem with n
 The LIST word is useful for logging output. You can then edit the log to make a file you can send back into the system with elf2k-xfer.
 
 
+Machine Language
+===
+The EXEC word can call any address. So you could call, say, a BIOS routine, put code in a variable, or call the stack.
+
+The examples directory has examples of the first two. To see how to call the stack look at these words:
+```
+: STGBRK 0xD500 0x79D1 SP@ EXEC DROP DROP DROP ;
+: BLKBRK 0x68D5 SP@ EXEC DROP DROP ; 
+```
+
+
 About BLOAD
 ====
 Bload loads the extended words from ROM. It also resets just about everything including BASE and wipes out any words you already have (other than core
