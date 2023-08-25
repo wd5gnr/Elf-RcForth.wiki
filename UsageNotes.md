@@ -14,7 +14,7 @@ While I don't recommend it, you can now do this:
 ```
 : DEMO VARIABLE X VARIABLE Y 10 X ! 20 Y ! 30 X @ Y @ + + . FORGET Y FORGET X ;
 ```
-However, if you don't forget the variables, you will make new copies every time and waste memory.
+However, if you don't forget the variables, you will make new copies every time and waste memory. Might be a good place for a Marker (see below).
 
 Loading files
 ===
