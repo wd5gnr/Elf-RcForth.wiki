@@ -11,9 +11,9 @@ The new system uses an additional 256 byte of RAM. What you type gets compiled t
 which take a little extra time. But it also greatly simplifies the code and avoids problems with ALLOT.
 
 While I don't recommend it, you can now do this:
-
+```
 : DEMO VARIABLE X VARIABLE Y 10 X ! 20 Y ! 30 X @ Y @ + + . FORGET Y FORGET X ;
-
+```
 However, if you don't forget the variables, you will make new copies every time and waste memory.
 
 Loading files
@@ -107,7 +107,7 @@ MARKER UNMARK
 ```
 Side Effect of Compiling
 ===
-Every line you enter is put in a buffer and then compiled into the workspace before it is executed. 
+Every line you enter is put in a buffer and then compiled into the workspace before it is executed. (NOT TRUE ANYMORE).
 
 This is why you can't have anything after a variable. The extra space would overwrite the rest of the line. Even if you accounted for that in compile,
 an ALLOT would kill you. It also makes it a little hard to keep going after a colon definition, since you have to write to the end of it, too. At least that's a known amount, though.
@@ -126,7 +126,12 @@ VARIABLE FOO
 DECIMAL
 FOO @ .
 ```
-You get 16, not 10. Same for colon definitions. The numbers are whatever they are and they will look HEX or DECIMAL depending on what mode you are in.
+You get 16, not 10. Same for colon definitions. The numbers are whatever they are and they will look HEX or DECIMAL, depending on what mode you are in.
+However, you can control output. For example:
+
+```
+: HEXOUT 0x10 BASE @ -ROT BASE ! . BASE ! ;   \ Output in hex without changing BASE for the user
+```
 
 Other words that terminate things are NEW and BLOAD.
 
