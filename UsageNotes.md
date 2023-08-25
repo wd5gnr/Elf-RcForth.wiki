@@ -1,3 +1,21 @@
+The New Compile Buffer System
+===
+The latest versions take a radical change from the old approach (I should have bumped it to 0.5). 
+
+In the original, everything you type at the prompt was parsed to working storage. This is fine for most things. If you have a : or VARIABLE
+then it was already where it needed to be. The system just arranged to move the working storage forward. This is why you couldn't have a 
+VARIABLE inside a : definition (still not recommended, but you can do it; see below). It was also a problem with ALLOT where working with
+your memory allocation would screw with the rest of the line. The original code didn't allow for things after certain words for this reason.
+
+The new system uses an additional 256 byte of RAM. What you type gets compiled there. This means : and VARIABLE definitions have to be copied 
+which take a little extra time. But it also greatly simplifies the code and avoids problems with ALLOT.
+
+While I don't recommend it, you can now do this:
+
+: DEMO VARIABLE X VARIABLE Y 10 X ! 20 Y ! 30 X @ Y @ + + . FORGET Y FORGET X ;
+
+However, if you don't forget the variables, you will make new copies every time and waste memory.
+
 Loading files
 ===
 You can use the elf2K-xfer code to upload ASCII text to the prompt with the Linux terminal Minicom. You can also use a slow terminal or a terminal that will insert pauses between characters and lines, but elf2k-xfer is more efficient. See https://github.com/wd5gnr/elf2k-xfr.
