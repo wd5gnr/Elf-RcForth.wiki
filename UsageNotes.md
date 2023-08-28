@@ -100,6 +100,9 @@ If you only want some of the extended words, LIST them and save them, deleting t
 
 Then do a NEW and load the text file. You can then save it using SAVE if you want to restore it to that state again.
 
+In the latest versions, there are two sets of extended words: the core set and the extended set. The core words load on each startup and on new.
+If you set up auto loading in the config file, startup will also load the extended words. 
+
 Using HERE and ->HERE
 ===
 You can carefully manipulate the here address:
