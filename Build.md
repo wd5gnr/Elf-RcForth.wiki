@@ -1,4 +1,4 @@
-I build with a modifed versino of [RC/ASM](). Options: -v -h -l -x -d1802 -DELF2K -DSTGROM
+I build with a modifed versino of [RC/ASM](https://github.com/wd5gnr/RcAsm). Options: -v -h -l -x -d1802 -DELF2K -DSTGROM
 
 Near the top of Forth.asm is a configuration suitable for running from RAM. Set CODE to your origin. You also need to set RAMBASE and, if you have it, the address of the XMODEM code.
 
