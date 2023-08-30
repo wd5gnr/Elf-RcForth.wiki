@@ -3,6 +3,10 @@ Welcome to the Elf-RcForth wiki!
 
 I wanted to collect a few [usage notes](UsageNotes).
 
+Configuration/Build Guide
+===
+[Build Guide](Build)
+
 Videos
 ===
 There are some [Videos](Videos)
