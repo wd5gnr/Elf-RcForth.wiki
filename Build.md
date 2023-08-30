@@ -49,3 +49,5 @@ The token names are near the top of forth.asm and a token will end a text token.
     db FCOLON,'FOO',FMUL,FSEMI,0
 ```
 
+In custom.inc you should put a word called INIT even if it is empty. It will execute after the core extended words and your custom words and then will be removed. You can add anything, not just word definitions int the three files. For example, the "Wait" message at the start of loading is just some code at the start of the definitions. 
+
